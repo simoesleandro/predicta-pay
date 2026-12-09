@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Predicta Pay | Painel de Previsão de Caixa</title>
+  <meta name="description" content="Painel de Previsão de Caixa da Predicta Pay: saldo, entradas, saídas, alertas inteligentes e risco de inadimplência.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="min-h-screen">
+
+  <!-- ============ MENU LATERAL (vira barra superior no mobile) ============ -->
+  <aside class="bg-navy text-white lg:fixed lg:inset-y-0 lg:left-0 lg:z-20 lg:flex lg:w-60 lg:flex-col">
+    <div class="flex items-center gap-2 px-5 pt-4 pb-3 lg:py-6">
+      <svg class="size-9" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="10" fill="#1459f5"/>
+        <path d="M13 9h9a8 8 0 0 1 0 16h-5v6h-4z M17 14v7h5a3.5 3.5 0 0 0 0-7z" fill="#fff" fill-rule="evenodd"/>
+      </svg>
+      <span class="text-xl font-bold tracking-tight">Predicta Pay</span>
+    </div>
+
+    <nav aria-label="Menu principal" class="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-1 lg:flex-col lg:gap-1.5 lg:overflow-visible lg:px-4 lg:pb-0">
+      <a href="#" class="nav-link" aria-current="page">
+        <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M10 3.5v17M3.5 10H10"/></svg>
+        Dashboard
+      </a>
+      <a href="#" class="nav-link">
+        <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.6-1.2-1.4 0-2.4.7-2.4 1.8 0 2.5 5 1.2 5 3.9 0 1.1-1.1 1.8-2.6 1.8-1.2 0-2.2-.5-2.8-1.4M12 6.5v11"/></svg>
+        Open Finance
+      </a>
+      <a href="#" class="nav-link">
+        <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 1 1 12 0v6l1.5 2h-15zM10 21h4"/></svg>
+        Alertas
+        <span class="ml-auto inline-flex size-5 items-center justify-center rounded-full bg-rose-500 text-[11px] font-bold">3</span>
+      </a>
+      <a href="#" class="nav-link">
+        <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="5.5"/><path d="M12 9.5v5M10.3 11c.3-.6 1-.9 1.7-.9s1.7.4 1.7 1.1-.8 1-1.7 1.2-1.7.5-1.7 1.2.8 1.1 1.7 1.1c.7 0 1.4-.3 1.7-.9"/></svg>
+        Receitas
+      </a>
+      <a href="#" class="nav-link">
+        <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>
+        Cobranças
+      </a>
+      <a href="#" class="nav-link">
+        <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17M5.5 16l4-5 3 3 6-8"/></svg>
+        Relatórios
+      </a>
+      <a href="#" class="nav-link">
+        <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.4M12 18.1v2.4M3.5 12h2.4M18.1 12h2.4M6 6l1.7 1.7M16.3 16.3 18 18M18 6l-1.7 1.7M7.7 16.3 6 18"/></svg>
+        Configurações
+      </a>
+    </nav>
+  </aside>
+
+  <!-- ============ CONTEÚDO ============ -->
+  <div class="lg:pl-60">
+
+    <!-- Barra superior -->
+    <header class="sticky top-0 z-10 border-b border-line bg-white/95 backdrop-blur">
+      <div class="flex flex-wrap items-center gap-3 px-4 py-3 sm:px-6">
+        <label class="relative order-3 w-full sm:order-1 sm:max-w-md sm:flex-1" for="busca">
+          <span class="sr-only">Buscar</span>
+          <svg class="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input id="busca" type="search" placeholder="Buscar clientes, notas fiscais, transações..." class="w-full rounded-xl border border-line bg-white py-2.5 pl-10 pr-3 text-sm placeholder:text-slate-400">
+        </label>
+
+        <div class="order-1 ml-auto flex items-center gap-2 sm:order-2 sm:gap-4">
+          <div class="hidden rounded-xl border border-line px-3 py-1.5 sm:block">
+            <span class="block text-[10px] uppercase tracking-wide text-slate-400">Empresa</span>
+            <span class="flex items-center gap-6 text-sm font-semibold">Demo
+              <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </div>
+          <button type="button" class="rounded-full p-2 text-slate-600 hover:bg-surface" aria-label="Ajuda">
+            <svg class="size-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>
+          </button>
+          <button type="button" class="relative rounded-full p-2 text-slate-600 hover:bg-surface" aria-label="Notificações">
+            <svg class="size-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 1 1 12 0v6l1.5 2h-15zM10 21h4"/></svg>
+            <span class="absolute right-1.5 top-1.5 size-2.5 rounded-full bg-rose-500 ring-2 ring-white"></span>
+          </button>
+          <div class="flex items-center gap-3">
+            <span class="flex size-10 items-center justify-center rounded-full bg-brand text-sm font-bold text-white" aria-hidden="true">RS</span>
+            <div class="hidden leading-tight md:block">
+              <p class="text-sm font-semibold">Rafael Silva</p>
+              <p class="text-xs text-slate-400">Administrador</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-[1400px] space-y-6 px-4 py-6 sm:px-6">
+
+      <!-- Título + período -->
+      <section class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between" aria-labelledby="titulo">
+        <div>
+          <h1 id="titulo" class="text-3xl font-extrabold tracking-tight sm:text-4xl">Painel de Previsão de Caixa</h1>
+          <p class="mt-1 text-sm text-muted sm:text-base">Visão consolidada do seu fluxo de caixa, com base em dados reais e previsões inteligentes.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="inline-flex rounded-xl border border-line bg-white p-1 text-sm font-semibold" role="group" aria-label="Período">
+            <button type="button" class="rounded-lg px-4 py-2 text-muted hover:bg-surface">7 dias</button>
+            <button type="button" class="rounded-lg bg-brand px-4 py-2 text-white" aria-pressed="true">30 dias</button>
+            <button type="button" class="rounded-lg px-4 py-2 text-muted hover:bg-surface">90 dias</button>
+          </div>
+          <div class="inline-flex items-center gap-2 rounded-xl border border-line bg-white px-3 py-2.5 text-sm">
+            <svg class="size-5 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+            01 abr 2024 - 30 abr 2024
+            <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Indicadores -->
+      <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Indicadores principais">
+        <article class="kpi border-blue-100 bg-sky-card">
+          <header class="flex items-center justify-between">
+            <h2 class="flex items-center gap-2 text-sm font-semibold">
+              <span class="flex size-7 items-center justify-center rounded-lg bg-white text-brand">
+                <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg>
+              </span>
+              Saldo Atual
+            </h2>
+          </header>
+          <p class="mt-4 text-3xl font-extrabold tracking-tight">R$ 124.532,00</p>
+          <p class="mt-3 flex items-center gap-2 text-sm text-muted">
+            <span class="badge bg-emerald-100 text-emerald-700">▲ 12%</span> vs. mês anterior
+          </p>
+        </article>
+
+        <article class="kpi border-emerald-100 bg-mint-card">
+          <header>
+            <h2 class="flex items-center gap-2 text-sm font-semibold">
+              <span class="flex size-7 items-center justify-center rounded-lg bg-white text-emerald-600">
+                <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </span>
+              Entradas Previstas
+            </h2>
+          </header>
+          <p class="mt-4 text-3xl font-extrabold tracking-tight">R$ 286.400,00</p>
+          <p class="mt-3 flex items-center gap-2 text-sm text-muted">
+            <span class="badge bg-emerald-100 text-emerald-700">▲ 12%</span> vs. mês anterior
+          </p>
+        </article>
+
+        <article class="kpi border-rose-100 bg-rose-card">
+          <header>
+            <h2 class="flex items-center gap-2 text-sm font-semibold">
+              <span class="flex size-7 items-center justify-center rounded-lg bg-white text-rose-600">
+                <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg>
+              </span>
+              Saídas Previstas
+            </h2>
+          </header>
+          <p class="mt-4 text-3xl font-extrabold tracking-tight">R$ 310.750,00</p>
+          <p class="mt-3 flex items-center gap-2 text-sm text-muted">
+            <span class="badge bg-rose-100 text-rose-700">▲ 14%</span> vs. mês anterior
+          </p>
+        </article>
+
+        <article class="kpi border-amber-100 bg-sand-card">
+          <header class="flex items-center justify-between">
+            <h2 class="flex items-center gap-2 text-sm font-semibold">
+              <span class="flex size-7 items-center justify-center rounded-lg bg-white text-amber-600">
+                <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.8 20h18.4zM12 10v4.5M12 17.2h.01"/></svg>
+              </span>
+              Risco de Caixa
+            </h2>
+          </header>
+          <div class="mt-4 flex items-center justify-between">
+            <p class="text-3xl font-extrabold tracking-tight text-rose-600">68%</p>
+            <span class="badge bg-rose-500 text-white">Alto</span>
+          </div>
+          <p class="mt-3 text-sm text-muted">Risco de saldo negativo nos próximos dias</p>
+        </article>
+      </section>
+
+      <!-- Gráfico + Alertas -->
+      <section class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+
+        <article class="card p-5 lg:col-span-2" aria-labelledby="t-fluxo">
+          <header class="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="t-fluxo" class="text-xl font-bold">Previsão de Fluxo de Caixa</h2>
+            <ul class="flex flex-wrap items-center gap-4 text-xs text-muted">
+              <li class="flex items-center gap-1.5"><span class="size-2.5 rounded-full bg-brand"></span>Saldo projetado</li>
+              <li class="flex items-center gap-1.5"><span class="size-2.5 rounded-full bg-emerald-500"></span>Entradas</li>
+              <li class="flex items-center gap-1.5"><span class="size-2.5 rounded-full bg-rose-500"></span>Saídas</li>
+            </ul>
+          </header>
+
+          <div class="mt-4 overflow-x-auto" tabindex="0" aria-label="Gráfico de previsão de fluxo de caixa (role para o lado no celular)">
+            <svg class="h-auto w-full min-w-[640px]" viewBox="0 0 700 300" role="img" aria-labelledby="graf-t graf-d">
+              <title id="graf-t">Previsão de fluxo de caixa de 1 a 30 de abril de 2024</title>
+              <desc id="graf-d">O saldo projetado cai de cerca de R$ 350 mil para valores negativos por volta de 19 de abril e depois se recupera, chegando a R$ 205 mil no fim do mês.</desc>
+              <defs>
+                <linearGradient id="gSaldo" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#1459f5" stop-opacity=".35"/>
+                  <stop offset="1" stop-color="#1459f5" stop-opacity=".04"/>
+                </linearGradient>
+              </defs>
+
+              <!-- grade horizontal e rótulos do eixo Y -->
+              <g stroke="#e3e8f2" stroke-width="1">
+                <line x1="70" x2="690" y1="20" y2="20"/><line x1="70" x2="690" y1="70" y2="70"/>
+                <line x1="70" x2="690" y1="120" y2="120"/><line x1="70" x2="690" y1="170" y2="170"/>
+                <line x1="70" x2="690" y1="270" y2="270"/>
+              </g>
+              <line x1="70" x2="690" y1="220" y2="220" stroke="#94a3b8" stroke-dasharray="4 4"/>
+              <g font-size="11" fill="#5b6785" text-anchor="end">
+                <text x="62" y="24">R$ 400 mil</text><text x="62" y="74">R$ 300 mil</text>
+                <text x="62" y="124">R$ 200 mil</text><text x="62" y="174">R$ 100 mil</text>
+                <text x="62" y="224">R$ 0</text><text x="62" y="274">- R$ 100 mil</text>
+              </g>
+              <g font-size="11" fill="#5b6785" text-anchor="middle">
+                <text x="70" y="292">01 abr</text><text x="155.5" y="292">05 abr</text>
+                <text x="241" y="292">09 abr</text><text x="326.6" y="292">13 abr</text>
+                <text x="412.1" y="292">17 abr</text><text x="497.6" y="292">21 abr</text>
+                <text x="583.1" y="292">25 abr</text><text x="668.6" y="292">29 abr</text>
+              </g>
+
+              <!-- área e linha do saldo projetado -->
+              <path fill="url(#gSaldo)" d="M70.0,45.0 C73.6,47.5 84.3,55.0 91.4,60.0 C98.5,65.0 105.7,69.2 112.8,75.0 C119.9,80.8 127.0,88.8 134.1,95.0 C141.2,101.2 148.4,106.7 155.5,112.5 C162.6,118.3 169.8,125.4 176.9,130.0 C184.0,134.6 191.2,136.7 198.3,140.0 C205.4,143.3 212.6,146.7 219.7,150.0 C226.8,153.3 233.9,156.7 241.0,160.0 C248.1,163.3 255.3,167.9 262.4,170.0 C269.5,172.1 276.7,171.7 283.8,172.5 C290.9,173.3 298.1,173.8 305.2,175.0 C312.3,176.2 319.5,178.3 326.6,180.0 C333.7,181.7 340.8,183.3 347.9,185.0 C355.0,186.7 362.2,188.3 369.3,190.0 C376.4,191.7 383.6,192.9 390.7,195.0 C397.8,197.1 405.0,199.6 412.1,202.5 C419.2,205.4 426.3,208.8 433.4,212.5 L440,220 L70,220 Z"/>
+              <path fill="url(#gSaldo)" d="M519.0,232.5 C526.1,227.9 533.2,220.8 540.3,215.0 C547.4,209.2 554.6,204.2 561.7,197.5 C568.8,190.8 576.0,181.7 583.1,175.0 C590.2,168.3 597.4,161.7 604.5,157.5 C611.6,153.3 618.8,152.9 625.9,150.0 C633.0,147.1 640.1,143.8 647.2,140.0 C654.3,136.2 661.5,131.2 668.6,127.5 C675.7,123.8 686.4,119.2 690.0,117.5 L690,220 L536,220 Z"/>
+              <!-- trecho negativo -->
+              <path fill="#ef4444" fill-opacity=".22" d="M412.1,202.5 C415.7,204.2 426.3,208.8 433.4,212.5 C440.5,216.2 447.7,221.2 454.8,225.0 C461.9,228.8 469.1,232.1 476.2,235.0 C483.3,237.9 490.5,242.9 497.6,242.5 C504.7,242.1 511.9,237.1 519.0,232.5 C526.1,227.9 536.8,217.9 540.3,215.0 L540.3,220.0 L412.1,220.0 Z"/>
+              <path fill="none" stroke="#1459f5" stroke-width="2.5" stroke-linecap="round" d="M70.0,45.0 C73.6,47.5 84.3,55.0 91.4,60.0 C98.5,65.0 105.7,69.2 112.8,75.0 C119.9,80.8 127.0,88.8 134.1,95.0 C141.2,101.2 148.4,106.7 155.5,112.5 C162.6,118.3 169.8,125.4 176.9,130.0 C184.0,134.6 191.2,136.7 198.3,140.0 C205.4,143.3 212.6,146.7 219.7,150.0 C226.8,153.3 233.9,156.7 241.0,160.0 C248.1,163.3 255.3,167.9 262.4,170.0 C269.5,172.1 276.7,171.7 283.8,172.5 C290.9,173.3 298.1,173.8 305.2,175.0 C312.3,176.2 319.5,178.3 326.6,180.0 C333.7,181.7 340.8,183.3 347.9,185.0 C355.0,186.7 362.2,188.3 369.3,190.0 C376.4,191.7 383.6,192.9 390.7,195.0 C397.8,197.1 405.0,199.6 412.1,202.5 C419.2,205.4 426.3,208.8 433.4,212.5 C440.5,216.2 447.7,221.2 454.8,225.0 C461.9,228.8 469.1,232.1 476.2,235.0 C483.3,237.9 490.5,242.9 497.6,242.5 C504.7,242.1 511.9,237.1 519.0,232.5 C526.1,227.9 533.2,220.8 540.3,215.0 C547.4,209.2 554.6,204.2 561.7,197.5 C568.8,190.8 576.0,181.7 583.1,175.0 C590.2,168.3 597.4,161.7 604.5,157.5 C611.6,153.3 618.8,152.9 625.9,150.0 C633.0,147.1 640.1,143.8 647.2,140.0 C654.3,136.2 661.5,131.2 668.6,127.5 C675.7,123.8 686.4,119.2 690.0,117.5"/>
+              <path fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" d="M412.1,202.5 C419.2,205.4 426.3,208.8 433.4,212.5 C440.5,216.2 447.7,221.2 454.8,225.0 C461.9,228.8 469.1,232.1 476.2,235.0 C483.3,237.9 490.5,242.9 497.6,242.5 C504.7,242.1 511.9,237.1 519.0,232.5 C526.1,227.9 533.2,220.8 540.3,215.0"/>
+
+              <!-- ponto de risco + balão -->
+              <line x1="454.8" x2="454.8" y1="124" y2="219" stroke="#ef4444" stroke-dasharray="4 3"/>
+              <circle cx="454.8" cy="225" r="6" fill="#fff" stroke="#ef4444" stroke-width="2.5"/>
+              <rect x="380" y="72" width="150" height="52" rx="8" fill="#fdecec" stroke="#f5b5b5"/>
+              <text x="391" y="90" font-size="11" font-weight="700" fill="#dc2626">Risco de saldo negativo</text>
+              <text x="391" y="106" font-size="12" font-weight="800" fill="#101a33">em 6 dias</text>
+              <text x="391" y="119" font-size="10.5" fill="#5b6785">19 abr 2024</text>
+            </svg>
+          </div>
+        </article>
+
+        <aside class="card p-5" aria-labelledby="t-alertas">
+          <header class="flex items-center justify-between">
+            <h2 id="t-alertas" class="text-xl font-bold">Alertas inteligentes</h2>
+            <a href="#" class="text-sm font-semibold text-brand hover:underline">Ver todos</a>
+          </header>
+
+          <ul class="mt-4 space-y-3">
+            <li>
+              <a href="#" class="flex items-center gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 transition hover:shadow-md">
+                <svg class="size-7 shrink-0 text-rose-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.8 20h18.4zM12 10v4.5M12 17.2h.01"/></svg>
+                <span class="min-w-0 flex-1">
+                  <strong class="block text-sm text-rose-700">Risco de saldo negativo em 6 dias</strong>
+                  <span class="mt-0.5 block text-xs text-muted">Com base nas entradas e saídas previstas, seu saldo pode ficar negativo em 19 de abril de 2024.</span>
+                </span>
+                <svg class="size-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 transition hover:shadow-md">
+                <svg class="size-7 shrink-0 text-amber-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 15.5c1-1.2 2.2-1.8 3.5-1.8s2.5.6 3.5 1.8M9 9.5h.01M15 9.5h.01"/></svg>
+                <span class="min-w-0 flex-1">
+                  <strong class="block text-sm text-amber-900">3 clientes com alta chance de atraso</strong>
+                  <span class="mt-0.5 block text-xs text-muted">Baseado no histórico de pagamentos e comportamento recente.</span>
+                </span>
+                <svg class="size-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4 transition hover:shadow-md">
+                <svg class="size-7 shrink-0 text-brand" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 3 8-9M16 6h4v4"/></svg>
+                <span class="min-w-0 flex-1">
+                  <strong class="block text-sm text-blue-900">Aumento nas saídas previsto</strong>
+                  <span class="mt-0.5 block text-xs text-muted">Suas saídas devem aumentar 14% no próximo período, principalmente em serviços.</span>
+                </span>
+                <svg class="size-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </a>
+            </li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Tabelas -->
+      <section class="grid grid-cols-1 gap-6 xl:grid-cols-2">
+
+        <article class="card p-5" aria-labelledby="t-risco">
+          <h2 id="t-risco" class="flex items-center gap-2 text-xl font-bold">
+            Clientes em Risco de Inadimplência
+            <svg class="size-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+          </h2>
+          <div class="relative mt-4 overflow-x-auto">
+            <table class="w-full min-w-[520px] text-left text-sm">
+              <thead class="bg-surface text-xs text-muted">
+                <tr>
+                  <th scope="col" class="rounded-l-lg px-3 py-3 font-semibold">Cliente</th>
+                  <th scope="col" class="px-3 py-3 font-semibold">Valor em aberto</th>
+                  <th scope="col" class="px-3 py-3 font-semibold">Vencimento</th>
+                  <th scope="col" class="px-3 py-3 font-semibold">Risco</th>
+                  <th scope="col" class="rounded-r-lg px-3 py-3"><span class="sr-only">Ações</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-line">
+                <tr>
+                  <td class="px-3 py-3"><span class="flex items-center gap-3"><span class="flex size-9 items-center justify-center rounded-lg bg-brand text-xs font-bold text-white">CH</span><span class="font-medium">Construtora Horizonte</span></span></td>
+                  <td class="px-3 py-3">R$ 48.320,00</td><td class="px-3 py-3">08 abr 2024</td>
+                  <td class="px-3 py-3"><span class="badge bg-rose-100 text-rose-700">Muito alto</span></td>
+                  <td class="px-3 py-3 text-right text-slate-400">•••</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-3"><span class="flex items-center gap-3"><span class="flex size-9 items-center justify-center rounded-lg bg-brand text-xs font-bold text-white">BV</span><span class="font-medium">Comércio Boa Vista</span></span></td>
+                  <td class="px-3 py-3">R$ 32.150,00</td><td class="px-3 py-3">10 abr 2024</td>
+                  <td class="px-3 py-3"><span class="badge bg-red-100 text-red-600">Alto</span></td>
+                  <td class="px-3 py-3 text-right text-slate-400">•••</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-3"><span class="flex items-center gap-3"><span class="flex size-9 items-center justify-center rounded-lg bg-brand text-xs font-bold text-white">TS</span><span class="font-medium">TecnoSul Soluções</span></span></td>
+                  <td class="px-3 py-3">R$ 18.900,00</td><td class="px-3 py-3">12 abr 2024</td>
+                  <td class="px-3 py-3"><span class="badge bg-amber-100 text-amber-700">Médio</span></td>
+                  <td class="px-3 py-3 text-right text-slate-400">•••</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-3"><span class="flex items-center gap-3"><span class="flex size-9 items-center justify-center rounded-lg bg-brand text-xs font-bold text-white">DA</span><span class="font-medium">Distribuidora Almeida</span></span></td>
+                  <td class="px-3 py-3">R$ 6.420,00</td><td class="px-3 py-3">20 abr 2024</td>
+                  <td class="px-3 py-3"><span class="badge bg-emerald-100 text-emerald-700">Baixo</span></td>
+                  <td class="px-3 py-3 text-right text-slate-400">•••</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card p-5" aria-labelledby="t-pont">
+          <h2 id="t-pont" class="flex items-center gap-2 text-xl font-bold">
+            Pontualidade de Pagamentos
+            <svg class="size-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+          </h2>
+          <div class="relative mt-4 overflow-x-auto">
+            <table class="w-full min-w-[520px] text-left text-sm">
+              <thead class="bg-surface text-xs text-muted">
+                <tr>
+                  <th scope="col" class="rounded-l-lg px-3 py-3 font-semibold">Cliente</th>
+                  <th scope="col" class="px-3 py-3 font-semibold">Total de faturas</th>
+                  <th scope="col" class="px-3 py-3 font-semibold">Pagas no prazo</th>
+                  <th scope="col" class="rounded-r-lg px-3 py-3 font-semibold">Pontualidade</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-line">
+                <tr>
+                  <td class="px-3 py-3"><span class="flex items-center gap-3"><span class="flex size-9 items-center justify-center rounded-lg bg-sky-card text-xs font-bold text-brand">PV</span><span class="font-medium">PharmaVida</span></span></td>
+                  <td class="px-3 py-3">28</td><td class="px-3 py-3">27</td>
+                  <td class="px-3 py-3"><span class="flex items-center gap-2"><span class="w-9 font-semibold">96%</span><span class="h-2 w-24 overflow-hidden rounded-full bg-slate-200"><span class="block h-full w-[96%] rounded-full bg-emerald-500"></span></span></span></td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-3"><span class="flex items-center gap-3"><span class="flex size-9 items-center justify-center rounded-lg bg-sky-card text-xs font-bold text-brand">RM</span><span class="font-medium">Retail Mais</span></span></td>
+                  <td class="px-3 py-3">16</td><td class="px-3 py-3">15</td>
+                  <td class="px-3 py-3"><span class="flex items-center gap-2"><span class="w-9 font-semibold">94%</span><span class="h-2 w-24 overflow-hidden rounded-full bg-slate-200"><span class="block h-full w-[94%] rounded-full bg-emerald-500"></span></span></span></td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-3"><span class="flex items-center gap-3"><span class="flex size-9 items-center justify-center rounded-lg bg-sky-card text-xs font-bold text-brand">LE</span><span class="font-medium">Logística Express</span></span></td>
+                  <td class="px-3 py-3">19</td><td class="px-3 py-3">16</td>
+                  <td class="px-3 py-3"><span class="flex items-center gap-2"><span class="w-9 font-semibold">84%</span><span class="h-2 w-24 overflow-hidden rounded-full bg-slate-200"><span class="block h-full w-[84%] rounded-full bg-amber-400"></span></span></span></td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-3"><span class="flex items-center gap-3"><span class="flex size-9 items-center justify-center rounded-lg bg-sky-card text-xs font-bold text-brand">GA</span><span class="font-medium">Grupo Aliança</span></span></td>
+                  <td class="px-3 py-3">31</td><td class="px-3 py-3">24</td>
+                  <td class="px-3 py-3"><span class="flex items-center gap-2"><span class="w-9 font-semibold">77%</span><span class="h-2 w-24 overflow-hidden rounded-full bg-slate-200"><span class="block h-full w-[77%] rounded-full bg-amber-400"></span></span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <footer class="pb-4 pt-2 text-center text-xs text-slate-400">
+        Predicta Pay &middot; Projeto acadêmico FIAP &middot; Dados fictícios para demonstração
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
