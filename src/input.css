@@ -1,1 +1,50 @@
-/* Predicta Pay */
+/* Predicta Pay - fonte do CSS (Tailwind CSS v4).
+   Gere o arquivo final com:  npm run build:css  ->  css/styles.css */
+@import "tailwindcss";
+@source "../index.html";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* identidade visual da Predicta Pay */
+  --color-navy: #0c1735;
+  --color-navy-soft: #16244b;
+  --color-brand: #1459f5;
+  --color-brand-dark: #0d44c4;
+  --color-ink: #101a33;
+  --color-muted: #5b6785;
+  --color-line: #e3e8f2;
+  --color-surface: #f6f8fc;
+
+  --color-sky-card: #eaf1fe;
+  --color-mint-card: #e6f6ec;
+  --color-rose-card: #fdecec;
+  --color-sand-card: #fef3e1;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-ink antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
+
+@layer components {
+  .card {
+    @apply min-w-0 rounded-2xl border border-line bg-white shadow-sm;
+  }
+  .kpi {
+    @apply min-w-0 rounded-2xl border p-5 shadow-sm;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold;
+  }
+  .nav-link {
+    @apply flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-navy-soft hover:text-white;
+  }
+  .nav-link[aria-current="page"] {
+    @apply bg-brand text-white;
+  }
+}
